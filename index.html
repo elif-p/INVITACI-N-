@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Mágica</title>
+
+<style>
+body{
+  margin:0;
+  font-family: "Comic Sans MS", cursive;
+  background: linear-gradient(135deg,#ffb6f9,#b6e3ff,#caffbf);
+  overflow-x:hidden;
+}
+
+/* ============ PANTALLA INICIAL ============ */
+#inicio{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff9ff3,#a29bfe,#81ecec);
+  z-index:1000;
+  text-align:center;
+  padding:20px;
+}
+
+#inicio h1{
+  color:white;
+  text-shadow:2px 2px 6px #0005;
+}
+
+#pastelBtn{
+  font-size:100px;
+  cursor:pointer;
+  animation:bailar 1s infinite;
+}
+
+@keyframes bailar{
+  0%{transform:rotate(-8deg) scale(1)}
+  50%{transform:rotate(8deg) scale(1.2)}
+  100%{transform:rotate(-8deg) scale(1)}
+}
+
+/* ============ INVITACIÓN ============ */
+#invitacion{
+  display:none;
+  padding:40px 10px 80px;
+  position:relative;
+  min-height:100vh;
+}
+
+.card{
+  max-width:700px;
+  width:95%;
+  margin:30px auto;
+  background:white;
+  border-radius:30px;
+  padding:25px;
+  box-shadow:0 0 25px rgba(0,0,0,0.25);
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+
+h2{
+  color:#ff4fd8;
+  font-size:clamp(26px, 5vw, 34px);
+}
+
+.texto{
+  font-size:clamp(16px, 4vw, 18px);
+  line-height:1.5;
+}
+
+.foto{
+  width:70%;
+  max-width:220px;
+  border-radius:20px;
+  border:6px solid #ffb6f9;
+  margin:15px 0;
+}
+
+.detalles{
+  background:#f3f0ff;
+  padding:15px;
+  border-radius:15px;
+  font-size:clamp(15px, 4vw, 18px);
+  margin-top:15px;
+}
+
+.pony{
+  font-size:50px;
+  display:inline-block;
+  margin:8px;
+  animation:saltar 1.6s infinite;
+}
+
+@keyframes saltar{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+  100%{transform:translateY(0)}
+}
+
+/* ============ CONFETI (ENCIMA) ============ */
+.confeti{
+  position:fixed;
+  width:12px;
+  height:12px;
+  top:-20px;
+  border-radius:3px;
+  animation:caer linear forwards;
+  z-index:9999;
+  pointer-events:none;
+}
+
+@keyframes caer{
+  to{ transform:translateY(110vh) rotate(720deg); }
+}
+
+/* ============ GLOBOS (ENCIMA) ============ */
+.globo{
+  position:fixed;
+  bottom:-120px;
+  font-size:40px;
+  animation:subir linear infinite;
+  z-index:9998;
+  opacity:.95;
+  pointer-events:none;
+}
+
+@keyframes subir{
+  from{ transform:translateY(0);}
+  to{ transform:translateY(-120vh);}
+}
+
+.boton{
+  margin-top:15px;
+  padding:12px 20px;
+  font-size:18px;
+  border:none;
+  border-radius:20px;
+  background:#ff4fd8;
+  color:white;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIAL -->
+<div id="inicio">
+  <h1>✨ Toca el pastel mágico ✨</h1>
+  <div id="pastelBtn">🎂</div>
+  <p style="color:white">Hay una invitación sorpresa dentro</p>
+</div>
+
+<!-- INVITACIÓN -->
+<div id="invitacion">
+  <div class="card">
+
+    <h2>🦄 Fiesta de Cumpleaños Mágica 🎉</h2>
+
+    <img class="foto" src="imagenes/mon.jpg" alt="Foto">
+
+    <div class="texto">
+      Hoy los arcoíris brillan más fuerte 🌈<br>
+      y las sonrisas vuelan como estrellas ✨<br><br>
+
+      Estás invitado/a a un día lleno de juegos,
+      dulces y magia.<br>
+      Tu presencia será el mejor regalo 💖
+    </div>
+
+    <div class="detalles">
+      🎀 <b>Nombre:</b> SCARLETT MONTSERRAT<br>
+      📅 <b>Fecha:</b> 16 de febrero<br>
+      ⏰ <b>Hora:</b> 3:00 PM<br>
+      📍 <b>Lugar:</b> Canton concepción casa #2
+    </div>
+
+    <div>
+      <span class="pony">🦄</span>
+      <span class="pony">🌈</span>
+      <span class="pony">✨</span>
+    </div>
+
+    <button class="boton" onclick="crearConfeti(80)">
+      🎉 Más confeti
+    </button>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("pastelBtn").onclick = function(){
+  document.getElementById("inicio").style.display="none";
+  document.getElementById("invitacion").style.display="block";
+  crearConfeti(120);
+  crearGlobos();
+};
+
+function crearConfeti(cantidad){
+  for(let i=0;i<cantidad;i++){
+    const c = document.createElement("div");
+    c.className="confeti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background="hsl("+Math.random()*360+",100%,60%)";
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+
+function crearGlobos(){
+  for(let i=0;i<12;i++){
+    const g=document.createElement("div");
+    g.className="globo";
+    g.innerHTML="🎈";
+    g.style.left=Math.random()*100+"vw";
+    g.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(g);
+  }
+}
+</script>
+
+</body>
+</html>
